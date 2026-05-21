@@ -1,0 +1,14 @@
+{
+  "v.popov@nemo.kz": {
+    "password_hash": "b7b45788794ceb6f00edbb15c6a48c57:9216fc01282f995da8d59d69ea67f4d25357ad42f933ffc4be5ca8a05cc22e12",
+    "display_name": "Попов Владимир",
+    "status": "active",
+    "role": "superadmin"
+  },
+  "happen4ik@yandex.kz": {
+    "password_hash": "f97105f5b4b12e80a76ef6752fff6f76:d0709e54553e6098be6c2544ebdfe90d9500cd7226eca46d828345b6011df70b",
+    "display_name": "Vladimir Popov",
+    "status": "active",
+    "role": "user"
+  }
+}

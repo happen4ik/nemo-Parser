@@ -1,0 +1,8 @@
+{
+  "last_run": "2026-05-20T11:38:18.577301+00:00",
+  "last_status": "error",
+  "last_message": "HTTP 401: {\"detail\":\"Unauthorized\"}",
+  "next_run": "2026-05-20T13:08:15.405352+00:00",
+  "runs_total": 14,
+  "runs_failed": 12
+}
