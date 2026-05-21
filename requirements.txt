@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+python-multipart
+sqlalchemy
+pandas
+openpyxl
+aiofiles
+requests
+lxml
+rarfile
