@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nemo B2B</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:         #060812;
+      --surface:    #0D1530;
+      --surface2:   #0A1128;
+      --surface3:   #111E40;
+      --border:     rgba(255,255,255,.08);
+      --border2:    rgba(255,255,255,.14);
+      --text:       #EDF1FF;
+      --text2:      #7D8BAE;
+      --muted:      #3D4A6A;
+      --blue:       #3B7BFF;
+      --blue-bg:    rgba(59,123,255,.14);
+      --green:      #1FD17A;
+      --green-bg:   rgba(31,209,122,.12);
+      --red:        #FF5C5C;
+      --red-bg:     rgba(255,92,92,.1);
+      --amber:      #F5A524;
+      --amber-bg:   rgba(245,165,36,.12);
+      --purple:     #A855F7;
+
+      --asbis:      #3B7BFF;
+      --asbis-bg:   rgba(59,123,255,.14);
+      --vstrade:    #1FD17A;
+      --vstrade-bg: rgba(31,209,122,.14);
+      --marcom:     #F5A524;
+      --marcom-bg:  rgba(245,165,36,.14);
+
+      --sans: 'Space Grotesk', system-ui, sans-serif;
+      --mono: 'JetBrains Mono', monospace;
+      --radius: 10px;
+      --shadow: 0 1px 3px rgba(0,0,0,.5);
+      --shadow-lg: 0 12px 48px rgba(0,0,0,.7);
+
+      /* Алиасы для совместимости с app.js (использует --primary / --primary-dim) */
+      --primary:     var(--blue);
+      --primary-dim: var(--blue-bg);
+      --success:     var(--green);
+      --danger:      var(--red);
+    }
+
+    [data-theme="light"] {
+      --bg:         #F0F4FF;
+      --surface:    #FFFFFF;
+      --surface2:   #EBF0FA;
+      --surface3:   #E2EAF8;
+      --border:     rgba(0,0,0,.07);
+      --border2:    rgba(0,0,0,.12);
+      --text:       #0F172A;
+      --text2:      #5B6A8A;
+      --muted:      #94A3B8;
+      --blue:       #2563EB;
+      --blue-bg:    rgba(37,99,235,.1);
+      --green:      #16A34A;
+      --green-bg:   rgba(22,163,74,.09);
+      --red:        #DC2626;
+      --red-bg:     rgba(220,38,38,.08);
+      --amber:      #D97706;
+      --amber-bg:   rgba(217,119,6,.1);
+      --purple:     #7C3AED;
+
+      --asbis:      #2563EB;
+      --asbis-bg:   rgba(37,99,235,.1);
+      --vstrade:    #16A34A;
+      --vstrade-bg: rgba(22,163,74,.1);
+      --marcom:     #D97706;
+      --marcom-bg:  rgba(217,119,6,.1);
+      --shadow: 0 1px 3px rgba(0,0,0,.08);
+      --shadow-lg: 0 12px 40px rgba(0,0,0,.14);
+    }
+
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ── Aurora (dark only) ── */
+    .aurora {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+      opacity: 1; transition: opacity .4s;
+    }
+    [data-theme="light"] .aurora { opacity: 0; }
+    .ab {
+      position: absolute; border-radius: 50%;
+      filter: blur(90px); will-change: transform;
+    }
+    .ab1 {
+      width: 700px; height: 500px;
+      background: radial-gradient(ellipse, rgba(70,100,255,.55) 0%, transparent 65%);
+      top: -200px; left: -100px;
+      animation: ab1 20s ease-in-out infinite alternate;
+    }
+    .ab2 {
+      width: 600px; height: 600px;
+      background: radial-gradient(ellipse, rgba(155,90,255,.28) 0%, transparent 65%);
+      top: 20%; right: -180px;
+      animation: ab2 25s ease-in-out infinite alternate;
+    }
+    .ab3 {
+      width: 500px; height: 400px;
+      background: radial-gradient(ellipse, rgba(20,200,140,.2) 0%, transparent 65%);
+      bottom: -80px; left: 28%;
+      animation: ab3 18s ease-in-out infinite alternate;
+    }
+    @keyframes ab1 { from{transform:translate(0,0) scale(1)} to{transform:translate(80px,60px) scale(1.15)} }
+    @keyframes ab2 { from{transform:translate(0,0) scale(1)} to{transform:translate(-60px,80px) scale(0.9)} }
+    @keyframes ab3 { from{transform:translate(0,0) scale(1)} to{transform:translate(40px,-50px) scale(1.1)} }
+
+    /* ── App grid ── */
+    .app {
+      position: relative; z-index: 1;
+      display: grid;
+      grid-template-columns: 212px 1fr;
+      min-height: 100vh;
+    }
+
+    /* ══════════════════════════════════
+       SIDEBAR
+    ══════════════════════════════════ */
+    .sidebar {
+      background: var(--surface);
+      border-right: 1px solid var(--border2);
+      display: flex; flex-direction: column;
+      position: sticky; top: 0; height: 100vh;
+      overflow: hidden;
+    }
+
+    .sb-logo {
+      display: flex; align-items: center; gap: 10px;
+      padding: 18px 16px;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .sb-mark {
+      width: 32px; height: 32px; border-radius: 9px;
+      background: var(--blue);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 18px rgba(59,123,255,.4);
+      flex-shrink: 0;
+    }
+    .sb-name { font-size: 15px; font-weight: 700; letter-spacing: -0.02em; }
+    .sb-name span { font-size: 10px; font-weight: 500; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; margin-left: 3px; }
+
+    .sb-nav { padding: 10px 8px; flex: 1; overflow-y: auto; }
+    .sb-section { font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 10px 8px 4px; }
+
+    .sb-item {
+      display: flex; align-items: center; gap: 8px;
+      padding: 8px 10px; border-radius: 8px;
+      font-size: 13px; font-weight: 500; color: var(--text2);
+      background: none; border: none; width: 100%; cursor: pointer;
+      font-family: var(--sans); text-align: left;
+      transition: background .15s, color .15s;
+      margin-bottom: 1px; white-space: nowrap;
+    }
+    .sb-item:hover { background: rgba(255,255,255,.05); color: var(--text); }
+    [data-theme="light"] .sb-item:hover { background: var(--surface2); }
+    .sb-item.active { background: var(--blue-bg); color: var(--blue); font-weight: 600; box-shadow: inset 2px 0 0 var(--blue); }
+    .sb-item svg { flex-shrink: 0; opacity: .7; }
+    .sb-item.active svg { opacity: 1; }
+
+    .sb-badge {
+      margin-left: auto; background: var(--blue); color: #fff;
+      font-size: 10px; font-weight: 700; border-radius: 10px; padding: 1px 7px; line-height: 1.5;
+    }
+
+    .sb-divider { height: 1px; background: var(--border); margin: 6px 8px; }
+
+    .sb-footer {
+      padding: 12px 14px;
+      border-top: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .cur-pill {
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--surface2); border: 1px solid var(--border2);
+      border-radius: 8px; padding: 8px 12px; margin-bottom: 10px;
+    }
+    .cur-label { font-size: 10px; color: var(--muted); font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
+    .cur-val   { font-family: var(--mono); font-size: 14px; font-weight: 600; color: var(--text); }
+    .cur-chg   { font-size: 11px; font-weight: 700; color: var(--green); }
+
+    .sb-user { display: flex; align-items: center; gap: 8px; }
+    .sb-avatar {
+      width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 700; color: #fff;
+    }
+    .sb-email { font-size: 12px; color: var(--text2); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .sb-actions { display: flex; gap: 6px; margin-top: 8px; }
+    .icon-btn {
+      background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 7px; width: 32px; height: 32px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; color: var(--text2);
+      transition: background .15s, color .15s, border-color .15s;
+    }
+    .icon-btn:hover { background: var(--surface3); color: var(--text); border-color: var(--border2); }
+
+    .logout-btn {
+      flex: 1; background: transparent; border: 1px solid var(--border);
+      border-radius: 7px; padding: 5px 10px;
+      font-family: var(--sans); font-size: 12px; color: var(--text2);
+      cursor: pointer; display: flex; align-items: center; gap: 5px;
+      transition: color .15s, border-color .15s;
+    }
+    .logout-btn:hover { color: var(--red); border-color: rgba(255,92,92,.35); }
+
+    /* ══════════════════════════════════
+       MAIN
+    ══════════════════════════════════ */
+    .main { display: flex; flex-direction: column; min-height: 100vh; overflow: hidden; }
+
+    .page-hdr {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 24px;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .page-title { font-size: 16px; font-weight: 700; letter-spacing: -0.02em; }
+    .page-sub   { font-size: 12px; color: var(--text2); margin-top: 2px; }
+    .hdr-actions { display: flex; gap: 8px; align-items: center; }
+
+    /* ── Buttons ── */
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 14px; border-radius: 8px; border: none;
+      cursor: pointer; font-family: var(--sans); font-size: 12px; font-weight: 500;
+      transition: all .15s; white-space: nowrap;
+    }
+    .btn:active { transform: scale(.97); }
+    .btn-ghost   { background: var(--surface2); color: var(--text2); border: 1px solid var(--border); }
+    .btn-ghost:hover { background: var(--surface3); color: var(--text); }
+    .btn-primary { background: var(--blue); color: #fff; box-shadow: 0 0 18px rgba(59,123,255,.25); }
+    .btn-primary:hover { filter: brightness(1.12); }
+    .btn-success { background: var(--green); color: #fff; box-shadow: 0 0 18px rgba(31,209,122,.2); }
+    .btn-success:hover { filter: brightness(1.1); }
+    .btn-sm { padding: 4px 10px !important; font-size: 11px !important; border-radius: 6px !important; }
+
+    /* ── Tab panels ── */
+    .tab-panel        { display: none; flex-direction: column; flex: 1; overflow: hidden; }
+    .tab-panel.active { display: flex; animation: fadeUp .25s ease both; }
+
+    /* ══════════════════════════════════
+       HERO CARD
+    ══════════════════════════════════ */
+    .hero-wrap { padding: 16px 24px 0; flex-shrink: 0; }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border2);
+      border-radius: 14px;
+      padding: 20px 24px;
+      display: flex; align-items: center; gap: 24px;
+      position: relative; overflow: hidden;
+    }
+    .hero-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(31,209,122,.05) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-glow {
+      position: absolute; top: -60px; right: -60px;
+      width: 240px; height: 240px;
+      background: radial-gradient(circle, rgba(31,209,122,.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 9px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--green); background: var(--green-bg);
+      border: 1px solid rgba(31,209,122,.25); border-radius: 4px; padding: 3px 8px;
+      margin-bottom: 7px;
+    }
+    .hero-sub  { font-size: 12px; color: var(--text2); font-weight: 500; margin-bottom: 5px; }
+    .hero-name { font-size: 17px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); }
+    .hero-art  { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 4px; }
+    .hero-info { flex: 1; min-width: 0; position: relative; z-index: 1; }
+
+    .hero-divider { width: 1px; height: 64px; background: var(--border2); flex-shrink: 0; }
+
+    .hero-savings { text-align: center; flex-shrink: 0; position: relative; z-index: 1; }
+    .hero-savings-lbl { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 4px; }
+    .hero-savings-val {
+      font-family: var(--mono); font-size: 36px; font-weight: 700; letter-spacing: -0.03em;
+      color: var(--green); line-height: 1;
+    }
+    .hero-savings-sub { font-size: 12px; color: var(--green); opacity: .7; margin-top: 3px; font-weight: 600; }
+
+    .hero-rows { display: flex; flex-direction: column; gap: 5px; min-width: 190px; flex-shrink: 0; position: relative; z-index: 1; }
+    .hero-row {
+      display: flex; align-items: center; gap: 8px;
+      padding: 6px 10px; border-radius: 7px;
+      background: rgba(255,255,255,.03);
+      border: 1px solid transparent;
+    }
+    [data-theme="light"] .hero-row { background: var(--surface2); }
+    .hero-row.winner { background: var(--green-bg); border-color: rgba(31,209,122,.18); }
+    .hero-dot  { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+    .hero-sup  { font-size: 11px; font-weight: 600; color: var(--text2); width: 58px; flex-shrink: 0; }
+    .hero-price { font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--text2); flex: 1; }
+    .hero-price.win { color: var(--green); }
+    .hero-win-tag { font-size: 9px; font-weight: 700; color: var(--green); background: var(--green-bg); border-radius: 3px; padding: 1px 5px; letter-spacing: .04em; text-transform: uppercase; }
+
+    /* ══════════════════════════════════
+       KPI ROW
+    ══════════════════════════════════ */
+    .kpi-row {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 12px; padding: 14px 24px; flex-shrink: 0;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      position: relative; overflow: hidden;
+      transition: border-color .2s, transform .2s;
+    }
+    .kpi-card:hover { border-color: var(--border2); transform: translateY(-1px); }
+    .kpi-card::after {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.06), transparent);
+    }
+    .kpi-lbl { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin-bottom: 7px; }
+    .kpi-val { font-size: 24px; font-weight: 700; letter-spacing: -0.03em; color: var(--text); line-height: 1; }
+    .kpi-val.mono { font-family: var(--mono); font-size: 18px; }
+    .kpi-sub { font-size: 11px; color: var(--text2); margin-top: 5px; }
+    .kpi-up   { color: var(--green); font-weight: 700; }
+    .kpi-down { color: var(--red);   font-weight: 700; }
+
+    /* ══════════════════════════════════
+       FILTER AREA
+    ══════════════════════════════════ */
+    .filter-area { padding: 0 24px 12px; flex-shrink: 0; }
+    .filter-row  { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; }
+
+    .search-wrap { flex: 1; max-width: 380px; position: relative; }
+    .search-wrap svg { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+    .search-inp {
+      width: 100%; padding: 9px 12px 9px 34px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 9px; font-family: var(--sans); font-size: 13px; color: var(--text);
+      outline: none; transition: border-color .15s, box-shadow .15s;
+    }
+    .search-inp:focus { border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-bg); }
+    .search-inp::placeholder { color: var(--muted); }
+
+    .sup-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+    .sup-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 12px; border-radius: 20px;
+      font-size: 12px; font-weight: 600; font-family: var(--sans);
+      cursor: pointer; user-select: none;
+      transition: all .15s; border: 1px solid;
+    }
+    .sup-chip input { display: none; }
+    .sup-chip-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+
+    .chip-asbis   { background: var(--asbis-bg);   border-color: rgba(59,123,255,.35);   color: var(--asbis);  }
+    .chip-vstrade { background: var(--vstrade-bg); border-color: rgba(31,209,122,.35);  color: var(--vstrade); }
+    .chip-marcom  { background: var(--marcom-bg);  border-color: rgba(245,165,36,.35);  color: var(--marcom); }
+    .sup-chip.inactive { background: transparent; opacity: .45; }
+    .dot-asbis   { background: var(--asbis); }
+    .dot-vstrade { background: var(--vstrade); }
+    .dot-marcom  { background: var(--marcom); }
+
+    /* ══════════════════════════════════
+       TABLE
+    ══════════════════════════════════ */
+    .table-area { padding: 0 24px; flex: 1; overflow: auto; min-height: 0; }
+
+    .stats-bar { font-size: 12px; color: var(--text2); margin-bottom: 10px; display: flex; gap: 20px; flex-wrap: wrap; }
+    .stats-bar strong { color: var(--text); font-weight: 600; }
+
+    .tbl-wrap { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--surface); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 12px; table-layout: fixed; }
+
+    /* Фиксированные ширины колонок главной таблицы */
+    #main-table col.col-supplier { width: 130px; }
+    #main-table col.col-name     { width: auto;  }
+    #main-table col.col-article  { width: 130px; }
+    #main-table col.col-price    { width:  96px; }
+    #main-table col.col-retail   { width:  96px; }
+    #main-table col.col-savings  { width:  88px; }
+    #main-table col.col-qty      { width:  72px; }
+    #main-table col.col-actions  { width:  44px; }
+
+    thead th {
+      background: var(--surface2);
+      padding: 9px 14px; text-align: left;
+      font-size: 10px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase;
+      color: var(--muted); border-bottom: 1px solid var(--border2);
+      white-space: nowrap; cursor: pointer; user-select: none;
+      transition: color .15s;
+    }
+    thead th:hover { color: var(--text); }
+    thead th.asc::after  { content: " ▲"; font-size: 8px; }
+    thead th.desc::after { content: " ▼"; font-size: 8px; }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: background .1s, box-shadow .1s;
+      cursor: pointer;
+    }
+    tbody tr:hover { background: rgba(255,255,255,.025); box-shadow: inset 3px 0 0 var(--blue); }
+    [data-theme="light"] tbody tr:hover { background: var(--surface2); }
+    tbody tr:last-child { border-bottom: none; }
+    tbody td { padding: 10px 14px; vertical-align: middle; white-space: normal; word-break: break-word; overflow: visible; }
+    tbody td.cell-name span { display: block; white-space: normal; overflow: visible; }
+    tbody td.mono-cell,
+    tbody td.price-cell,
+    tbody td.savings-cell { white-space: nowrap; }
+
+    /* Supplier badges */
+    .sup-tag {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 9px; border-radius: 5px;
+      font-size: 11px; font-weight: 700; border: 1px solid; white-space: nowrap;
+    }
+    .sup-tag .dot { width: 5px; height: 5px; border-radius: 50%; }
+    .tag-asbis   { background: var(--asbis-bg);   border-color: rgba(59,123,255,.3);  color: var(--asbis);   }
+    .tag-vstrade { background: var(--vstrade-bg); border-color: rgba(31,209,122,.3);  color: var(--vstrade); }
+    .tag-marcom  { background: var(--marcom-bg);  border-color: rgba(245,165,36,.3);  color: var(--marcom);  }
+
+    .name-cell { color: var(--text); font-weight: 500; font-size: 12px; max-width: 280px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .art-cell  { font-family: var(--mono); font-size: 11px; color: var(--muted); white-space: nowrap; }
+    .qty-cell  { color: var(--text2); font-size: 12px; white-space: nowrap; }
+
+    /* Price cell with micro bar */
+    .price-wrap { }
+    .price-num {
+      font-family: var(--mono); font-size: 13px; font-weight: 700;
+      font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 5px;
+      white-space: nowrap;
+    }
+    .price-num.is-min { color: var(--green); }
+    .price-num.is-max { color: var(--muted); }
+    .price-bar-bg { height: 2px; background: rgba(255,255,255,.06); border-radius: 2px; margin-top: 5px; width: 90px; }
+    [data-theme="light"] .price-bar-bg { background: rgba(0,0,0,.07); }
+    .price-bar-fill { height: 100%; border-radius: 2px; transition: width .4s ease; }
+    .bar-asbis   { background: var(--asbis); }
+    .bar-vstrade { background: var(--vstrade); }
+    .bar-marcom  { background: var(--marcom); }
+
+    .p-tag { font-size: 9px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; border-radius: 3px; padding: 1px 5px; }
+    .p-min { background: var(--green-bg); color: var(--green); border: 1px solid rgba(31,209,122,.2); }
+    .p-max { background: rgba(255,255,255,.05); color: var(--muted); }
+    [data-theme="light"] .p-max { background: var(--surface2); }
+
+    .retail-cell { font-family: var(--mono); font-size: 12px; color: var(--muted); white-space: nowrap; }
+    .saving-cell { font-family: var(--mono); font-size: 12px; font-weight: 700; white-space: nowrap; }
+    .saving-cell.pos { color: var(--green); }
+    .saving-cell.neg { color: var(--muted); }
+
+    .no-data { text-align: center; padding: 56px; color: var(--muted); font-size: 14px; }
+
+    /* ══════════════════════════════════
+       COMPARE SECTION
+    ══════════════════════════════════ */
+    .compare-area {
+      padding: 14px 24px;
+      border-top: 1px solid var(--border);
+      flex-shrink: 0;
+      background: var(--surface);
+    }
+    .compare-hdr { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .compare-title { font-size: 13px; font-weight: 600; }
+    .compare-row { display: flex; gap: 8px; }
+    .compare-inp {
+      flex: 1; max-width: 320px; padding: 7px 12px;
+      background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 7px; font-family: var(--mono); font-size: 12px; color: var(--text);
+      outline: none; transition: border-color .15s;
+    }
+    .compare-inp:focus { border-color: var(--blue); }
+    .compare-inp::placeholder { font-family: var(--sans); color: var(--muted); }
+    #compare-results { margin-top: 12px; }
+
+    /* ══════════════════════════════════
+       AGENTS TAB
+    ══════════════════════════════════ */
+    .agents-content { padding: 16px 24px; overflow: auto; flex: 1; }
+    .agent-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 10px;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .agent-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .agent-dot.ok  { background: var(--green); box-shadow: 0 0 8px rgba(31,209,122,.5); }
+    .agent-dot.err { background: var(--red);   box-shadow: 0 0 8px rgba(255,92,92,.5); }
+    .agent-info { flex: 1; min-width: 0; }
+    .agent-name { font-weight: 600; font-size: 14px; margin-bottom: 3px; }
+    .agent-meta { font-size: 11px; color: var(--text2); }
+    .agent-status { font-size: 11px; font-weight: 700; margin-top: 4px; }
+    .agent-actions { display: flex; gap: 6px; flex-shrink: 0; }
+
+    /* ══════════════════════════════════
+       SETTINGS TAB
+    ══════════════════════════════════ */
+    .settings-content { padding: 16px 24px; overflow: auto; flex: 1; }
+    .settings-section { margin-bottom: 24px; }
+    .settings-title { font-size: 13px; font-weight: 600; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+
+    /* ══════════════════════════════════
+       MODALS
+    ══════════════════════════════════ */
+    .overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,.65);
+      backdrop-filter: blur(6px);
+      z-index: 200;
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px;
+    }
+    .overlay.hidden { display: none; }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border2);
+      border-radius: 14px;
+      width: 100%; max-width: 520px;
+      max-height: 90vh; overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      animation: scaleIn .2s cubic-bezier(.16,1,.3,1);
+    }
+    .modal-lg { max-width: 640px; }
+    .modal-hdr {
+      padding: 18px 22px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .modal-hdr h2 { font-size: 15px; font-weight: 600; }
+    .modal-x {
+      background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 6px; width: 28px; height: 28px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; color: var(--text2); font-size: 14px;
+      transition: background .15s;
+    }
+    .modal-x:hover { background: var(--surface3); color: var(--text); }
+    .modal-body   { padding: 18px 22px; }
+    .modal-footer {
+      padding: 14px 22px; border-top: 1px solid var(--border);
+      display: flex; justify-content: flex-end; align-items: center; gap: 8px;
+    }
+
+    /* Drop zone */
+    .drop-zone {
+      border: 2px dashed var(--border2); border-radius: 9px;
+      padding: 36px; text-align: center; cursor: pointer; margin-bottom: 16px;
+      transition: all .2s;
+    }
+    .drop-zone:hover { border-color: var(--blue); background: var(--blue-bg); }
+    .drop-zone .dz-icon { font-size: 28px; margin-bottom: 8px; }
+    .drop-zone p { color: var(--text2); font-size: 13px; }
+    .drop-zone span { color: var(--blue); font-weight: 600; }
+
+    /* Form elements */
+    .f-label { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin-bottom: 5px; }
+    .f-input, .f-select {
+      width: 100%; padding: 8px 10px;
+      background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 7px; font-family: var(--sans); font-size: 13px; color: var(--text);
+      outline: none; transition: border-color .15s, box-shadow .15s;
+    }
+    .f-input:focus, .f-select:focus { border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-bg); }
+    .f-input::placeholder { color: var(--muted); opacity: .6; }
+    .f-select option { background: var(--surface); color: var(--text); }
+
+    /* ── Toast ── */
+    #toast {
+      position: fixed; bottom: 20px; right: 20px;
+      background: var(--surface); border: 1px solid var(--border2);
+      padding: 11px 18px; border-radius: 9px;
+      font-size: 13px; font-weight: 500; z-index: 999;
+      opacity: 0; transform: translateY(8px);
+      transition: opacity .25s, transform .25s;
+      pointer-events: none; box-shadow: var(--shadow-lg); max-width: 300px;
+    }
+    #toast.show { opacity: 1; transform: translateY(0); }
+
+    /* ── Notif dropdown ── */
+    .notif-wrap { position: relative; }
+    #notif-dd {
+      position: absolute; top: calc(100% + 8px); right: 0;
+      width: 340px; background: var(--surface);
+      border: 1px solid var(--border2); border-radius: 12px;
+      box-shadow: var(--shadow-lg); z-index: 9999;
+      display: none; overflow: hidden;
+    }
+
+    /* ── Sheet tabs ── */
+    .sheet-tabs { display: flex; gap: 4px; margin-bottom: 12px; flex-wrap: wrap; }
+    .s-tab {
+      padding: 4px 12px; border-radius: 6px;
+      border: 1px solid var(--border); background: var(--surface2);
+      color: var(--muted); cursor: pointer; font-size: 12px;
+      font-family: var(--sans); font-weight: 500; transition: all .15s;
+    }
+    .s-tab:hover  { border-color: var(--blue); color: var(--text); }
+    .s-tab.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+    /* ── Scrollbars ── */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--text2); }
+
+    /* ── Keyframes ── */
+    @keyframes fadeUp  { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes fadeIn  { from{opacity:0} to{opacity:1} }
+    @keyframes scaleIn { from{opacity:0;transform:scale(.97)} to{opacity:1;transform:scale(1)} }
+
+    tbody tr { animation: fadeIn .18s ease both; }
+    tbody tr:nth-child(1)  { animation-delay:.02s }
+    tbody tr:nth-child(2)  { animation-delay:.04s }
+    tbody tr:nth-child(3)  { animation-delay:.06s }
+    tbody tr:nth-child(4)  { animation-delay:.08s }
+    tbody tr:nth-child(5)  { animation-delay:.10s }
+    tbody tr:nth-child(6)  { animation-delay:.12s }
+    tbody tr:nth-child(7)  { animation-delay:.14s }
+    tbody tr:nth-child(n+8){ animation-delay:.16s }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+
+    @media (max-width: 900px) {
+      .app { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .kpi-row { grid-template-columns: repeat(2,1fr); }
+      .hero-divider { display: none; }
+      .hero-rows { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Aurora -->
+<div class="aurora">
+  <div class="ab ab1"></div>
+  <div class="ab ab2"></div>
+  <div class="ab ab3"></div>
+</div>
+
+<div class="app">
+
+  <!-- ══════════ SIDEBAR ══════════ -->
+  <aside class="sidebar">
+    <div class="sb-logo">
+      <div class="sb-mark">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M3 13V3L8 10.5L13 3V13" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="sb-name">Nemo <span>B2B</span></div>
+    </div>
+
+    <nav class="sb-nav">
+      <div class="sb-section">Работа</div>
+      <button class="sb-item active" data-tab="prices">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="9" x2="9" y2="21"/></svg>
+        Прайсы
+        <span class="sb-badge" id="nav-count">0</span>
+      </button>
+      <button class="sb-item" data-tab="agents">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><circle cx="12" cy="10" r="3"/></svg>
+        Агенты
+      </button>
+      <div class="sb-divider"></div>
+      <div class="sb-section">Система</div>
+      <button class="sb-item" data-tab="settings">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Настройки
+      </button>
+    </nav>
+
+    <div class="sb-footer">
+      <div class="cur-pill">
+        <div>
+          <div class="cur-label">USD / KZT</div>
+          <div class="cur-val" id="currency-sidebar">— ₸</div>
+        </div>
+        <div class="cur-chg" id="currency-change-sidebar"></div>
+      </div>
+      <div class="sb-user">
+        <div class="sb-avatar" id="sb-avatar">A</div>
+        <div class="sb-email" id="sb-email">admin@nemo.kz</div>
+      </div>
+      <div class="sb-actions">
+        <button class="icon-btn" id="theme-toggle" title="Сменить тему">
+          <svg id="theme-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="logout-btn" onclick="location.href='/api/logout'">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Выйти
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ══════════ MAIN ══════════ -->
+  <div class="main">
+
+    <!-- Page header -->
+    <div class="page-hdr">
+      <div>
+        <div class="page-title" id="page-title">Прайсы</div>
+        <div class="page-sub" id="page-subtitle">Сравнение цен по поставщикам</div>
+      </div>
+      <div class="hdr-actions">
+        <div class="notif-wrap">
+          <button class="icon-btn" onclick="toggleNotif()" style="position:relative">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span id="notif-badge" style="display:none;position:absolute;top:2px;right:2px;background:var(--red);color:#fff;border-radius:50%;font-size:9px;min-width:14px;height:14px;line-height:14px;text-align:center;pointer-events:none"></span>
+          </button>
+          <div id="notif-dropdown">
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:11px 14px;border-bottom:1px solid var(--border)">
+              <span style="font-weight:600;font-size:13px">Письма</span>
+              <button onclick="markAllRead()" style="background:none;border:none;cursor:pointer;font-size:11px;color:var(--blue);font-family:var(--sans)">Прочитать все</button>
+            </div>
+            <div id="notif-list" style="max-height:300px;overflow-y:auto"></div>
+            <div id="notif-empty" style="padding:16px;text-align:center;color:var(--muted);font-size:12px;display:none">Нет писем</div>
+          </div>
+        </div>
+        <button class="btn btn-ghost" onclick="openUploadModal()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>
+          Загрузить
+        </button>
+        <button class="btn btn-success" id="export-btn">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 17 12 21 16 17"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.88 18.09A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.29"/></svg>
+          Excel
+        </button>
+      </div>
+    </div>
+
+    <!-- ══ TAB: Prices ══ -->
+    <div id="tab-prices" class="tab-panel active">
+
+      <!-- Hero card -->
+      <div class="hero-wrap">
+        <div class="hero-card" id="hero-card">
+          <div class="hero-glow"></div>
+          <div class="hero-info">
+            <div class="hero-tag">
+              <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              Лучшая сделка сегодня
+            </div>
+            <div class="hero-sub">Наибольшая экономия в базе</div>
+            <div class="hero-name" id="hero-name">—</div>
+            <div class="hero-art" id="hero-art"></div>
+          </div>
+          <div class="hero-divider"></div>
+          <div class="hero-savings">
+            <div class="hero-savings-lbl">Экономия</div>
+            <div class="hero-savings-val" id="hero-saving">—</div>
+            <div class="hero-savings-sub" id="hero-pct"></div>
+          </div>
+          <div class="hero-divider"></div>
+          <div class="hero-rows" id="hero-rows"></div>
+        </div>
+      </div>
+
+      <!-- KPI row -->
+      <div class="kpi-row">
+        <div class="kpi-card">
+          <div class="kpi-lbl">Позиций</div>
+          <div class="kpi-val" id="kpi-total">—</div>
+          <div class="kpi-sub" id="kpi-total-sub">всего в базе</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-lbl">Поставщиков</div>
+          <div class="kpi-val" id="kpi-suppliers">—</div>
+          <div class="kpi-sub" id="kpi-suppliers-sub"></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-lbl">Курс USD</div>
+          <div class="kpi-val mono" id="kpi-rate">— ₸</div>
+          <div class="kpi-sub"><span id="kpi-rate-change"></span> от вчера</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-lbl">Обновлено</div>
+          <div class="kpi-val" style="font-size:19px" id="kpi-updated-time">—</div>
+          <div class="kpi-sub" id="kpi-updated-sub">загрузка...</div>
+        </div>
+      </div>
+
+      <!-- Filter -->
+      <div class="filter-area">
+        <div class="filter-row">
+          <div class="search-wrap">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input class="search-inp" id="search-input" type="text" placeholder="Поиск по артикулу или наименованию..." />
+          </div>
+        </div>
+        <div class="sup-chips" id="supplier-checkboxes"></div>
+      </div>
+
+      <!-- Table -->
+      <div class="table-area">
+        <div class="stats-bar" id="table-stats"></div>
+        <div class="tbl-wrap">
+          <table id="main-table">
+            <colgroup>
+              <col class="col-supplier">
+              <col class="col-name">
+              <col class="col-article">
+              <col class="col-price">
+              <col class="col-retail">
+              <col class="col-savings">
+              <col class="col-qty">
+              <col class="col-actions">
+            </colgroup>
+            <thead>
+              <tr>
+                <th data-col="supplier">Поставщик</th>
+                <th data-col="name">Наименование</th>
+                <th data-col="article">Артикул</th>
+                <th data-col="price">Цена</th>
+                <th data-col="retail_price">РРЦ</th>
+                <th>Экономия</th>
+                <th data-col="quantity">Кол-во</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="main-tbody">
+              <tr><td colspan="7" class="no-data">Загрузка данных...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Compare -->
+      <div class="compare-area">
+        <div class="compare-hdr">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <div class="compare-title">Сравнение по артикулу</div>
+        </div>
+        <div class="compare-row">
+          <input class="compare-inp" id="compare-input" placeholder="Введите артикул или кликните строку..." />
+          <button class="btn btn-primary" id="compare-btn">Сравнить</button>
+        </div>
+        <div id="compare-results"></div>
+      </div>
+
+    </div><!-- /tab-prices -->
+
+    <!-- ══ TAB: Agents ══ -->
+    <div id="tab-agents" class="tab-panel">
+      <div class="page-hdr" style="border-top:none">
+        <div><div class="page-title">Агенты</div><div class="page-sub">Автоматическая загрузка прайсов</div></div>
+        <button class="btn btn-primary" onclick="openAgentModal()">+ Добавить агента</button>
+      </div>
+      <div class="agents-content" id="agents-list"></div>
+    </div>
+
+    <!-- ══ TAB: Settings ══ -->
+    <div id="tab-settings" class="tab-panel">
+      <div class="page-hdr" style="border-top:none">
+        <div><div class="page-title">Настройки</div></div>
+      </div>
+      <div class="settings-content">
+        <div class="settings-section">
+          <div class="settings-title">Пользователи</div>
+          <div id="users-wrap"></div>
+        </div>
+        <div class="settings-section">
+          <div class="settings-title">Настройки поставщиков</div>
+          <div id="settings-table-wrap"></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /main -->
+</div><!-- /app -->
+
+<!-- ══ Modal: Upload ══ -->
+<div class="overlay hidden" id="upload-modal">
+  <div class="modal">
+    <div class="modal-hdr"><h2>Загрузить прайс</h2><button class="modal-x" onclick="closeUploadModal()">✕</button></div>
+    <div class="modal-body" style="display:flex;flex-direction:column;gap:14px">
+      <div class="drop-zone" id="drop-zone" onclick="document.getElementById('file-input').click()">
+        <div class="dz-icon">📂</div>
+        <p>Перетащите файл или <span>нажмите для выбора</span></p>
+        <p style="font-size:11px;margin-top:6px;color:var(--muted)">.xlsx, .xls, .csv</p>
+        <input type="file" id="file-input" accept=".xlsx,.xls,.csv" style="display:none"/>
+      </div>
+      <div><label class="f-label">Поставщик</label><input class="f-input" id="supplier-input" placeholder="Название поставщика" list="supplier-datalist"/><datalist id="supplier-datalist"></datalist></div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <span id="file-label" style="font-size:12px;color:var(--muted)">Файл не выбран</span>
+        <button class="btn btn-primary btn-sm" id="upload-btn" disabled>Анализировать</button>
+      </div>
+      <div id="upload-progress" style="display:none"><progress style="width:100%;height:3px;accent-color:var(--blue)"></progress></div>
+      <div>
+        <label class="f-label" style="margin-bottom:8px">Загруженные поставщики</label>
+        <div id="suppliers-list" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+      </div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-ghost" onclick="closeUploadModal()">Закрыть</button></div>
+  </div>
+</div>
+
+<!-- ══ Modal: Column Mapping ══ -->
+<div class="overlay hidden" id="mapping-modal">
+  <div class="modal modal-lg">
+    <div class="modal-hdr"><h2>Настройка колонок</h2><button class="modal-x" id="modal-close">✕</button></div>
+    <div class="modal-body">
+      <p style="color:var(--muted);margin-bottom:12px;font-size:13px">Система определила колонки. Проверьте и исправьте при необходимости.</p>
+      <div id="sheet-tabs" class="sheet-tabs"></div>
+      <div id="sheet-panels"></div>
+    </div>
+    <div class="modal-footer">
+      <span id="modal-rows-info" style="color:var(--muted);font-size:12px;margin-right:auto"></span>
+      <button class="btn btn-ghost" id="modal-cancel">Отмена</button>
+      <button class="btn btn-primary" id="modal-import">Импортировать</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ Modal: Agent ══ -->
+<div class="overlay hidden" id="agent-modal">
+  <div class="modal modal-lg">
+    <div class="modal-hdr"><h2 id="agent-modal-title">Новый агент</h2><button class="modal-x" onclick="closeAgentModal()">✕</button></div>
+    <div class="modal-body" style="display:flex;flex-direction:column;gap:12px">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div><label class="f-label">Поставщик *</label><input id="am-supplier" class="f-input" placeholder="Название"/></div>
+        <div><label class="f-label">Тип источника</label>
+          <select id="am-source" class="f-select" onchange="onAgentSourceChange()">
+            <option value="url_excel">Excel (.xlsx/.xls)</option>
+            <option value="url_csv">CSV</option>
+            <option value="url_zip">ZIP</option>
+            <option value="url_yml">YML (Яндекс.Маркет)</option>
+            <option value="url_json">JSON</option>
+            <option value="custom_script">Кастомный скрипт</option>
+          </select>
+        </div>
+      </div>
+      <div id="am-url-block">
+        <label class="f-label">URL файла *</label>
+        <div style="display:flex;gap:8px"><input id="am-url" class="f-input" placeholder="https://..." style="flex:1"/><button class="btn btn-ghost btn-sm" id="am-preview-btn" onclick="agentPreview()">Проверить</button></div>
+      </div>
+      <div id="am-script-block" style="display:none"><label class="f-label">Имя скрипта</label><input id="am-script" class="f-input" placeholder="auto_agent.py"/></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
+        <div><label class="f-label">Интервал (мин)</label><input id="am-interval" class="f-input" type="number" value="30" min="5"/></div>
+        <div><label class="f-label">Валюта</label>
+          <select id="am-currency" class="f-select">
+            <option value="">Авто</option><option value="KZT">KZT ₸</option><option value="USD">USD $</option><option value="RUB">RUB ₽</option>
+          </select>
+        </div>
+        <div><label class="f-label">Авторизация</label>
+          <select id="am-auth-type" class="f-select" onchange="onAgentAuthChange()">
+            <option value="none">Нет</option><option value="basic">Basic</option><option value="bearer">Bearer</option>
+          </select>
+        </div>
+      </div>
+      <div id="am-auth-basic" style="display:none;grid-template-columns:1fr 1fr;gap:12px">
+        <div><label class="f-label">Логин</label><input id="am-login" class="f-input"/></div>
+        <div><label class="f-label">Пароль</label><input id="am-pass" class="f-input" type="password"/></div>
+      </div>
+      <div id="am-auth-bearer" style="display:none"><label class="f-label">Bearer Token</label><input id="am-token" class="f-input" placeholder="eyJ..."/></div>
+      <div id="am-preview-result" style="display:none">
+        <div style="font-weight:600;font-size:12px;margin-bottom:8px;color:var(--blue)">Колонки — настройте маппинг:</div>
+        <div id="am-sheet-tabs" class="sheet-tabs"></div>
+        <div id="am-mapping-form"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <span id="am-error" style="color:var(--red);font-size:12px;margin-right:auto"></span>
+      <button class="btn btn-ghost" onclick="closeAgentModal()">Отмена</button>
+      <button class="btn btn-primary" id="am-save-btn" onclick="saveAgent()">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<!-- ══════════════════════════════════════════════
+     APP SCRIPT — swap for /app.js?v=7 in production
+══════════════════════════════════════════════ -->
+<script src="/app.js?v=16"></script>
+<script>
+/* ── BRIDGE: Parser 3.0 (только необходимое, всё остальное — app.js) ── */
+(function() {
+  function $id(id) { return document.getElementById(id); }
+
+  /* ── Заголовки страниц при переключении вкладок ── */
+  var PAGE_TITLES = { prices:'Прайсы', agents:'Агенты', settings:'Настройки' };
+  var PAGE_SUBS   = { prices:'Сравнение цен по поставщикам', agents:'Автоматическая загрузка прайсов', settings:'Управление системой' };
+  document.querySelectorAll('.sb-item[data-tab]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var tab = btn.dataset.tab;
+      var pt = $id('page-title');
+      var ps = $id('page-subtitle');
+      if (pt) pt.textContent = PAGE_TITLES[tab] || tab;
+      if (ps) ps.textContent = PAGE_SUBS[tab] || '';
+    });
+  });
+
+  /* ── Закрытие .overlay по клику на фон ── */
+  document.querySelectorAll('.overlay').forEach(function(o) {
+    o.addEventListener('click', function(e) { if (e.target === o) o.classList.add('hidden'); });
+  });
+
+  /* ── Закрытие notif-dropdown при клике вне ── */
+  document.addEventListener('click', function(e) {
+    var nw = document.querySelector('.notif-wrap');
+    if (nw && !nw.contains(e.target)) {
+      var dd = $id('notif-dropdown');
+      if (dd) dd.style.display = 'none';
+    }
+  });
+})();
+</script>
+
+<!-- Tweaks -->
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="/tweaks-panel.jsx"></script>
+<script type="text/babel">
+  const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+    "accent": "#3B7BFF",
+    "isDark": true
+  }/*EDITMODE-END*/;
+
+  const ACCENT_MAP = {
+    '#3B7BFF': {hover:'#2563EB', dim:'rgba(59,123,255,.14)', shadow:'rgba(59,123,255,.25)'},
+    '#1FD17A': {hover:'#16A34A', dim:'rgba(31,209,122,.14)', shadow:'rgba(31,209,122,.2)'},
+    '#A855F7': {hover:'#7C3AED', dim:'rgba(168,85,247,.14)', shadow:'rgba(168,85,247,.2)'},
+    '#F5A524': {hover:'#D97706', dim:'rgba(245,165,36,.14)',  shadow:'rgba(245,165,36,.2)'},
+  };
+
+  function NemoTweaks() {
+    const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
+
+    React.useEffect(() => {
+      const r = document.documentElement;
+      const a = ACCENT_MAP[t.accent] || ACCENT_MAP['#3B7BFF'];
+      r.style.setProperty('--blue', t.accent);
+      r.style.setProperty('--blue-bg', a.dim);
+      r.style.setProperty('--asbis', t.accent);
+      r.style.setProperty('--asbis-bg', a.dim);
+    }, [t.accent]);
+
+    React.useEffect(() => {
+      const theme = t.isDark ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('nemo-theme', theme);
+    }, [t.isDark]);
+
+    return (
+      <TweaksPanel>
+        <TweakSection label="Акцент" />
+        <TweakColor
+          label="Цвет"
+          value={t.accent}
+          options={['#3B7BFF', '#1FD17A', '#A855F7', '#F5A524']}
+          onChange={(v) => setTweak('accent', v)}
+        />
+        <TweakSection label="Тема" />
+        <TweakToggle
+          label="Тёмный режим"
+          value={t.isDark}
+          onChange={(v) => setTweak('isDark', v)}
+        />
+      </TweaksPanel>
+    );
+  }
+
+  const m = document.createElement('div');
+  document.body.appendChild(m);
+  ReactDOM.createRoot(m).render(<NemoTweaks />);
+</script>
+</body>
+</html>

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Регистрация — Nemo B2B</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0A0C14;
+      --surface:   #111520;
+      --surface2:  #171D2E;
+      --border:    #1F2640;
+      --border2:   #2A3458;
+      --primary:   #3B7BFF;
+      --primary-dim: rgba(59,123,255,.14);
+      --green:     #1FD17A;
+      --green-bg:  rgba(31,209,122,.1);
+      --red:       #FF5C5C;
+      --amber:     #F5A524;
+      --text:      #EDF0F8;
+      --text2:     #8A93B0;
+      --muted:     #4A5470;
+      --sans:      'Space Grotesk', system-ui, sans-serif;
+      --mono:      'JetBrains Mono', monospace;
+    }
+    [data-theme="light"] {
+      --bg:        #F1F4FB;
+      --surface:   #FFFFFF;
+      --surface2:  #EBF0FA;
+      --border:    #D4DCEF;
+      --border2:   #B8C7E3;
+      --primary:   #2563EB;
+      --primary-dim: rgba(37,99,235,.1);
+      --green:     #16A34A;
+      --green-bg:  rgba(22,163,74,.08);
+      --red:       #DC2626;
+      --amber:     #D97706;
+      --text:      #0F172A;
+      --text2:     #5B6A8A;
+      --muted:     #94A3B8;
+    }
+
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      transition: background .2s, color .2s;
+    }
+
+    .auth { display: flex; min-height: 100vh; }
+
+    /* ── Brand ── */
+    .brand {
+      width: 44%;
+      flex-shrink: 0;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 44px;
+      position: relative;
+      overflow: hidden;
+    }
+    .brand::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(59,123,255,.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+    .brand::after {
+      content: '';
+      position: absolute;
+      bottom: -20%;
+      left: -20%;
+      width: 70%;
+      height: 80%;
+      background: radial-gradient(ellipse, rgba(31,209,122,.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .brand-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 360px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .brand-logo { display: flex; align-items: center; gap: 10px; }
+    .logo-mark {
+      width: 34px; height: 34px;
+      background: var(--primary);
+      border-radius: 9px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .logo-word { font-size: 17px; font-weight: 700; color: var(--text); letter-spacing: -0.02em; }
+    .logo-word span { font-size: 11px; font-weight: 500; color: var(--muted); letter-spacing: .05em; text-transform: uppercase; margin-left: 4px; }
+
+    .brand-headline h2 { font-size: 28px; font-weight: 700; color: var(--text); line-height: 1.15; letter-spacing: -0.03em; }
+    .brand-headline p { margin-top: 10px; font-size: 14px; color: var(--text2); line-height: 1.65; }
+
+    /* KPI mini cards */
+    .brand-kpis { display: flex; flex-direction: column; gap: 8px; }
+    .kpi-mini {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface2);
+      border: 1px solid var(--border2);
+      border-radius: 9px;
+      padding: 11px 14px;
+    }
+    .kpi-mini-icon {
+      width: 30px; height: 30px;
+      border-radius: 7px;
+      background: var(--primary-dim);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .kpi-mini-value { font-size: 15px; font-weight: 700; color: var(--text); font-family: var(--mono); letter-spacing: -0.01em; }
+    .kpi-mini-label { font-size: 11px; color: var(--text2); margin-top: 1px; }
+
+    .brand-notice {
+      background: rgba(245,165,36,.08);
+      border: 1px solid rgba(245,165,36,.2);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 12px;
+      color: var(--amber);
+      line-height: 1.6;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    /* ── Form ── */
+    .form-side {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 32px;
+      background: var(--bg);
+      position: relative;
+      overflow-y: auto;
+    }
+
+    .form-card { width: 100%; max-width: 370px; }
+
+    .form-head { margin-bottom: 24px; }
+    .form-head h1 { font-size: 24px; font-weight: 700; color: var(--text); letter-spacing: -0.025em; }
+    .form-head p  { font-size: 13px; color: var(--text2); margin-top: 5px; }
+
+    .alert { display: none; border-radius: 7px; padding: 10px 14px; font-size: 13px; margin-bottom: 16px; line-height: 1.5; }
+    .alert.show  { display: block; }
+    .alert.error { background: rgba(255,92,92,.1); border: 1px solid rgba(255,92,92,.25); color: var(--red); }
+    [data-theme="light"] .alert.error { background: #FEF2F2; border-color: #FECACA; color: #DC2626; }
+
+    .field { margin-bottom: 13px; }
+    .field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .field label .hint-text { font-weight: 400; text-transform: none; letter-spacing: 0; font-size: 10px; margin-left: 4px; }
+    .field input[type="text"],
+    .field input[type="password"] {
+      width: 100%;
+      padding: 10px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: var(--sans);
+      font-size: 14px;
+      color: var(--text);
+      outline: none;
+      transition: border-color .15s, box-shadow .15s, background .2s;
+    }
+    .field input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-dim); }
+    .field input::placeholder { color: var(--muted); opacity: .6; }
+
+    input:-webkit-autofill { -webkit-box-shadow: 0 0 0 9999px #111520 inset !important; -webkit-text-fill-color: #EDF0F8 !important; }
+    [data-theme="light"] input:-webkit-autofill { -webkit-box-shadow: 0 0 0 9999px #fff inset !important; -webkit-text-fill-color: #0F172A !important; }
+
+    .submit-btn {
+      width: 100%;
+      padding: 11px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 6px;
+      transition: filter .15s, transform .1s;
+    }
+    .submit-btn:hover  { filter: brightness(1.12); }
+    .submit-btn:active { transform: scale(.98); }
+
+    .back-link { margin-top: 20px; font-size: 13px; color: var(--text2); text-align: center; }
+    .back-link a { color: var(--primary); text-decoration: none; font-weight: 600; }
+    .back-link a:hover { text-decoration: underline; }
+
+    .theme-btn {
+      position: fixed; top: 14px; right: 14px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; width: 32px; height: 32px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; color: var(--text2);
+      transition: border-color .15s; z-index: 10;
+    }
+    .theme-btn:hover { border-color: var(--primary); color: var(--text); }
+
+    @media (max-width: 768px) { .brand { display: none; } }
+  </style>
+</head>
+<script>
+  document.documentElement.setAttribute('data-theme', localStorage.getItem('nemo-theme') || 'dark');
+</script>
+<body>
+
+  <button class="theme-btn" id="theme-toggle" title="Сменить тему">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+  </button>
+
+  <div class="auth">
+
+    <div class="brand">
+      <div class="brand-inner">
+
+        <div class="brand-logo">
+          <div class="logo-mark">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M3 13V3L8 10.5L13 3V13" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="logo-word">Nemo <span>B2B</span></div>
+        </div>
+
+        <div class="brand-headline">
+          <h2>Присоединяйтесь к команде</h2>
+          <p>Создайте аккаунт и получите доступ к единой базе прайсов</p>
+        </div>
+
+
+
+        <div class="brand-notice">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          После регистрации заявка уходит на одобрение администратору. Обычно до 1 рабочего дня.
+        </div>
+
+      </div>
+    </div>
+
+    <div class="form-side">
+      <div class="form-card">
+
+        <div class="form-head">
+          <h1>Регистрация</h1>
+          <p>Создайте аккаунт Nemo B2B</p>
+        </div>
+
+        <div id="alert" class="alert error"></div>
+
+        <form method="POST" action="/api/register">
+          <div class="field">
+            <label for="username">Email</label>
+            <input id="username" type="text" name="username" inputmode="email"
+                   autocomplete="email" placeholder="example@company.com" autofocus required />
+          </div>
+          <div class="field">
+            <label for="display_name">Имя <span class="hint-text">как вас называть</span></label>
+            <input id="display_name" type="text" name="display_name"
+                   placeholder="Иван Петров" required />
+          </div>
+          <div class="field">
+            <label for="password">Пароль</label>
+            <input id="password" type="password" name="password"
+                   autocomplete="new-password" placeholder="Минимум 4 символа" required />
+          </div>
+          <div class="field">
+            <label for="confirm">Повторите пароль</label>
+            <input id="confirm" type="password" name="confirm"
+                   autocomplete="new-password" placeholder="••••••••" required />
+          </div>
+          <button type="submit" class="submit-btn">Отправить заявку</button>
+        </form>
+
+        <p class="back-link">Уже есть аккаунт? <a href="/login">Войти</a></p>
+
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    var html = document.documentElement;
+    var btn  = document.getElementById('theme-toggle');
+    function applyTheme(t) { html.setAttribute('data-theme', t); localStorage.setItem('nemo-theme', t); }
+    applyTheme(localStorage.getItem('nemo-theme') || 'dark');
+    if (btn) btn.addEventListener('click', function() { applyTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); });
+    var params = new URLSearchParams(location.search);
+    var err = params.get('error');
+    var el  = document.getElementById('alert');
+    var msgs = { 'empty':'Заполните все поля.','short':'Пароль слишком короткий (минимум 4 символа).','mismatch':'Пароли не совпадают.','exists':'Этот email уже зарегистрирован.','email':'Введите корректный email адрес.' };
+    if (err && msgs[err]) { el.textContent = msgs[err]; el.classList.add('show'); }
+  </script>
+</body>
+</html>

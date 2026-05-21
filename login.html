@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Вход — Nemo B2B</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0A0C14;
+      --surface:   #111520;
+      --surface2:  #171D2E;
+      --border:    #1F2640;
+      --border2:   #2A3458;
+      --primary:   #3B7BFF;
+      --primary-dim: rgba(59,123,255,.14);
+      --green:     #1FD17A;
+      --green-bg:  rgba(31,209,122,.1);
+      --red:       #FF5C5C;
+      --text:      #EDF0F8;
+      --text2:     #8A93B0;
+      --muted:     #4A5470;
+      --mono:      'JetBrains Mono', monospace;
+      --sans:      'Space Grotesk', system-ui, sans-serif;
+    }
+    [data-theme="light"] {
+      --bg:        #F1F4FB;
+      --surface:   #FFFFFF;
+      --surface2:  #EBF0FA;
+      --border:    #D4DCEF;
+      --border2:   #B8C7E3;
+      --primary:   #2563EB;
+      --primary-dim: rgba(37,99,235,.1);
+      --green:     #16A34A;
+      --green-bg:  rgba(22,163,74,.08);
+      --red:       #DC2626;
+      --text:      #0F172A;
+      --text2:     #5B6A8A;
+      --muted:     #94A3B8;
+    }
+
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      transition: background .2s, color .2s;
+    }
+
+    .auth {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ── Brand Panel ── */
+    .brand {
+      width: 44%;
+      flex-shrink: 0;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 44px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .brand::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(59,123,255,.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+
+    .brand::after {
+      content: '';
+      position: absolute;
+      top: -30%;
+      right: -20%;
+      width: 60%;
+      height: 180%;
+      background: radial-gradient(ellipse, rgba(59,123,255,.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .brand-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 360px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    /* Logo */
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-mark {
+      width: 34px; height: 34px;
+      background: var(--primary);
+      border-radius: 9px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .logo-word {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+    .logo-word span {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      margin-left: 4px;
+    }
+
+    /* Headline */
+    .brand-headline h2 {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+    }
+    .brand-headline p {
+      margin-top: 10px;
+      font-size: 14px;
+      color: var(--text2);
+      line-height: 1.65;
+    }
+
+    /* Mini price widget */
+    .price-widget {
+      background: var(--surface2);
+      border: 1px solid var(--border2);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .pw-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .pw-name { font-size: 12px; font-weight: 600; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .pw-art  { font-family: var(--mono); font-size: 10px; color: var(--muted); background: var(--border); padding: 2px 7px; border-radius: 4px; flex-shrink: 0; white-space: nowrap; }
+
+    .pw-rows { padding: 4px 0; }
+    .pw-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 14px;
+      transition: background .1s;
+    }
+    .pw-row:hover { background: rgba(255,255,255,.03); }
+    .pw-sup   { font-size: 11px; font-weight: 600; color: var(--muted); width: 60px; flex-shrink: 0; }
+    .pw-price { font-family: var(--mono); font-size: 13px; font-weight: 600; color: var(--text2); flex: 1; font-variant-numeric: tabular-nums; }
+    .pw-price.min { color: var(--green); }
+    .pw-price.max { color: var(--muted); }
+
+    .pw-badge {
+      font-size: 9px; font-weight: 700; letter-spacing: .05em;
+      text-transform: uppercase; border-radius: 3px; padding: 1px 5px;
+    }
+    .pw-badge.min { background: var(--green-bg); color: var(--green); }
+    .pw-badge.max { background: rgba(255,92,92,.1); color: var(--red); }
+
+    /* Features */
+    .brand-features {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .feat-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 13px;
+      color: var(--text2);
+    }
+    .feat-dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--primary);
+      flex-shrink: 0;
+      box-shadow: 0 0 6px var(--primary);
+    }
+
+    /* ── Form Panel ── */
+    .form-side {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 32px;
+      background: var(--bg);
+      position: relative;
+      overflow-y: auto;
+    }
+
+    .form-card {
+      width: 100%;
+      max-width: 370px;
+    }
+
+    .form-head { margin-bottom: 28px; }
+    .form-head h1 { font-size: 24px; font-weight: 700; color: var(--text); letter-spacing: -0.025em; }
+    .form-head p  { font-size: 13px; color: var(--text2); margin-top: 5px; }
+
+    /* Alert */
+    .alert { display: none; border-radius: 7px; padding: 10px 14px; font-size: 13px; margin-bottom: 18px; line-height: 1.5; }
+    .alert.show  { display: block; }
+    .alert.error { background: rgba(255,92,92,.1); border: 1px solid rgba(255,92,92,.25); color: var(--red); }
+    .alert.info  { background: var(--green-bg); border: 1px solid rgba(31,209,122,.25); color: var(--green); }
+    [data-theme="light"] .alert.error { background: #FEF2F2; border-color: #FECACA; color: #DC2626; }
+    [data-theme="light"] .alert.info  { background: #F0FDF4; border-color: #86EFAC; color: #16A34A; }
+
+    /* Fields */
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .field input[type="text"],
+    .field input[type="password"] {
+      width: 100%;
+      padding: 10px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: var(--sans);
+      font-size: 14px;
+      color: var(--text);
+      outline: none;
+      transition: border-color .15s, box-shadow .15s, background .2s;
+    }
+    .field input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-dim); }
+    .field input::placeholder { color: var(--muted); opacity: .6; }
+
+    input:-webkit-autofill { -webkit-box-shadow: 0 0 0 9999px #111520 inset !important; -webkit-text-fill-color: #EDF0F8 !important; }
+    [data-theme="light"] input:-webkit-autofill { -webkit-box-shadow: 0 0 0 9999px #fff inset !important; -webkit-text-fill-color: #0F172A !important; }
+
+    /* Submit */
+    .submit-btn {
+      width: 100%;
+      padding: 11px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 6px;
+      transition: filter .15s, transform .1s;
+    }
+    .submit-btn:hover  { filter: brightness(1.12); }
+    .submit-btn:active { transform: scale(.98); }
+
+    /* Hint */
+    .hint { margin-top: 20px; font-size: 13px; color: var(--text2); text-align: center; }
+    .hint a { color: var(--primary); text-decoration: none; font-weight: 600; }
+    .hint a:hover { text-decoration: underline; }
+
+    /* Theme toggle */
+    .theme-btn {
+      position: fixed;
+      top: 14px; right: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      width: 32px; height: 32px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      color: var(--text2);
+      transition: border-color .15s, color .15s;
+      z-index: 10;
+    }
+    .theme-btn:hover { border-color: var(--primary); color: var(--text); }
+
+    @media (max-width: 768px) {
+      .brand { display: none; }
+      .form-side { background: var(--bg); }
+    }
+  </style>
+</head>
+<script>
+  document.documentElement.setAttribute('data-theme', localStorage.getItem('nemo-theme') || 'dark');
+</script>
+<body>
+
+  <button class="theme-btn" id="theme-toggle" title="Сменить тему">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+  </button>
+
+  <div class="auth">
+
+    <!-- Brand -->
+    <div class="brand">
+      <div class="brand-inner">
+
+        <div class="brand-logo">
+          <div class="logo-mark">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M3 13V3L8 10.5L13 3V13" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="logo-word">Nemo <span>B2B</span></div>
+        </div>
+
+        <div class="brand-headline">
+          <h2>Все прайсы<br/>в одном месте</h2>
+          <p>Агрегируйте данные от поставщиков, сравнивайте цены и находите лучшие предложения</p>
+        </div>
+
+        <div class="price-widget">
+          <div class="pw-header">
+            <span class="pw-name">Ноутбук HP 15s-eq2071ur Ryzen 5</span>
+            <code class="pw-art">HP-15S-EQ2071</code>
+          </div>
+          <div class="pw-rows">
+            <div class="pw-row">
+              <span class="pw-sup">ASBIS</span>
+              <span class="pw-price max">295 000 ₸</span>
+              <span class="pw-badge max">МАКС</span>
+            </div>
+            <div class="pw-row">
+              <span class="pw-sup">VsTrade</span>
+              <span class="pw-price min">288 000 ₸</span>
+              <span class="pw-badge min">МИН</span>
+            </div>
+            <div class="pw-row">
+              <span class="pw-sup">MarCom</span>
+              <span class="pw-price">301 500 ₸</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="brand-features">
+          <div class="feat-item"><span class="feat-dot"></span>Автоматическая загрузка от агентов</div>
+          <div class="feat-item"><span class="feat-dot"></span>Сравнение цен по артикулу</div>
+          <div class="feat-item"><span class="feat-dot"></span>Экспорт в Excel одним кликом</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Form -->
+    <div class="form-side">
+      <div class="form-card">
+
+        <div class="form-head">
+          <h1>Добро пожаловать</h1>
+          <p>Войдите в Nemo B2B</p>
+        </div>
+
+        <div id="alert" class="alert"></div>
+
+        <form method="POST" action="/api/login">
+          <div class="field">
+            <label for="username">Email</label>
+            <input id="username" type="text" name="username" inputmode="email"
+                   autocomplete="email" placeholder="example@company.com" autofocus required />
+          </div>
+          <div class="field">
+            <label for="password">Пароль</label>
+            <input id="password" type="password" name="password"
+                   autocomplete="current-password" placeholder="••••••••" required />
+          </div>
+          <button type="submit" class="submit-btn">Войти</button>
+        </form>
+
+        <p class="hint">Нет аккаунта? <a href="/register">Зарегистрироваться</a></p>
+
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    var html = document.documentElement;
+    var btn  = document.getElementById('theme-toggle');
+    function applyTheme(t) {
+      html.setAttribute('data-theme', t);
+      localStorage.setItem('nemo-theme', t);
+    }
+    applyTheme(localStorage.getItem('nemo-theme') || 'dark');
+    if (btn) btn.addEventListener('click', function() {
+      applyTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+    var params = new URLSearchParams(location.search);
+    var alertEl = document.getElementById('alert');
+    if (params.get('registered') === '1') {
+      alertEl.className = 'alert info show';
+      alertEl.textContent = 'Заявка отправлена! Ожидайте одобрения администратора.';
+    } else {
+      var msgs = { '1': 'Неверный логин или пароль.', 'pending': 'Ваш аккаунт ожидает одобрения.' };
+      var err = params.get('error');
+      if (err && msgs[err]) { alertEl.className = 'alert error show'; alertEl.textContent = msgs[err]; }
+    }
+  </script>
+</body>
+</html>
